@@ -121,7 +121,25 @@ address { font-style: normal; }
 .review figcaption { margin: 22px 0 0 28px; color: var(--muted); font-size: 16px; }
 .review figcaption b { font-weight: 600; font-size: 17px; color: var(--ink); }
 
+.reviews { columns: 2; column-gap: 32px; margin-top: 28px; }
+.reviews .review { break-inside: avoid; padding-bottom: 36px; }
+.reviews.three { columns: 3; }
+.reviews.one { columns: auto; }
+.reviews + p { margin-top: 0 !important; }
+
 /* Course list */
+.hub-top { display: grid; grid-template-columns: 1fr 1fr; gap: 0 clamp(24px, 4vw, 56px); align-items: end; }
+.hub-top > div:first-child { padding: clamp(28px, 4vw, 56px) 0 clamp(36px, 4vw, 56px); }
+.hub-top .lead { margin: 18px 0 0; }
+.teacher { margin-top: 32px; }
+.teacher p { margin: 12px 0 0; }
+.teacher p:first-child { margin: 0 0 2px; font-weight: 600; }
+.portrait { position: relative; justify-self: end; width: 100%; max-width: 580px; align-self: end; overflow: hidden; }
+.portrait svg { display: block; width: 100%; height: auto; margin-bottom: -4%; }
+.portrait img { position: absolute; left: 50%; bottom: 0; height: 88%; width: auto; max-width: none; transform: translateX(-48%); }
+.by { display: flex; align-items: center; gap: 14px; margin-top: 22px; }
+.by img { flex: none; width: 60px; height: 60px; border-radius: 50%; object-fit: cover; object-position: 50% 0; }
+.course-title .by p { margin: 0; line-height: 1.5; }
 .two { grid-template-columns: 1fr 1fr; gap: 56px clamp(32px, 5vw, 64px); }
 .course img { width: 100%; }
 .course p, .course-links p, .others p { margin: 10px 0 0; }
@@ -136,11 +154,6 @@ address { font-style: normal; }
 .groups .group + h2 { margin-top: 56px; }
 .group { display: grid; gap: 56px; }
 .course.row { display: grid; grid-template-columns: clamp(200px, 25vw, 310px) minmax(0, 1fr) auto; align-items: center; gap: 24px clamp(28px, 4vw, 56px); }
-.person { display: flex; flex-wrap: wrap; gap: 28px 56px; }
-.person > img { flex: 0 0 auto; width: 240px; height: 288px; object-fit: cover; }
-.person > div { flex: 1 1 300px; min-width: 0; max-width: 700px; }
-.person ul { margin: 18px 0 0; padding: 0 0 0 20px; }
-.person li { padding: 6px 0; }
 
 /* Course page */
 .back { line-height: 44px; }
@@ -157,6 +170,16 @@ address { font-style: normal; }
 .course-box { grid-column: 2; grid-row: 1; }
 .course-body { grid-column: 1; grid-row: 1; }
 .course-box aside { position: sticky; top: 24px; padding: 28px; background: var(--pale); }
+.course-box .by { margin: 0 0 24px; }
+.course-box .by img { width: 72px; height: 72px; }
+.course-box .by p { margin: 0; line-height: 1.5; }
+.course-body > section { margin-top: 72px; }
+.learn-from { display: grid; grid-template-columns: clamp(200px, 21vw, 300px) minmax(0, 1fr); gap: 0 36px; align-items: end; }
+.learn-from .portrait img { height: 90%; transform: translateX(-50%); }
+.learn-from p { margin: 10px 0 0; }
+.learn-from ul { margin: 14px 0 0; padding: 0 0 0 20px; }
+.learn-from li { padding: 4px 0; }
+.learn-from > p { grid-column: 1 / -1; margin-top: 28px; }
 .contents { list-style: none; margin: 0; padding: 0; border-bottom: 1px solid var(--line); counter-reset: s; }
 .contents > li { counter-increment: s; display: grid; grid-template-columns: 52px minmax(0, 1fr); border-top: 1px solid var(--line); padding: 26px 0; }
 .contents > li::before { content: counter(s); font-family: var(--display); font-size: 34px; line-height: 1; color: var(--teal); }
@@ -214,6 +237,8 @@ address { font-style: normal; }
   .course-body { padding-top: 44px; }
   .others { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .course-box aside { position: static; }
+  .course-box .by { display: none; }
+  .reviews.three { columns: 2; }
 }
 @media (max-width: 700px) {
   .nav { display: none; }
@@ -235,7 +260,13 @@ address { font-style: normal; }
   .first-help { padding: 36px 24px 20px; }
   .home-courses .course-links { grid-column: auto; grid-row: auto; }
   .home-courses .again { display: none; }
-  .two { gap: 52px; }
+  .hub-top { grid-template-columns: minmax(0, 1fr); }
+  .hub-top > div:first-child { padding-bottom: 12px; }
+  .portrait { justify-self: center; max-width: 400px; }
+  .learn-from { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .learn-from .portrait { max-width: 320px; }
+  .reviews, .reviews.three { columns: 1; }
+  .two { grid-template-columns: minmax(0, 1fr); gap: 52px; }
   .course.large h3 { margin-top: 20px; }
   .course.row { display: block; }
   .course.row h3 { margin-top: 20px; }
@@ -246,5 +277,4 @@ address { font-style: normal; }
   .others { grid-template-columns: minmax(0, 1fr); gap: 36px; }
   .others li { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 0 18px; }
   .others h3 { margin-top: 0; }
-  .person > img { width: 150px; height: 180px; }
 }
